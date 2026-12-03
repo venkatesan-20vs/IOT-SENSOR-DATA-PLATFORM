@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Temperature and humidity monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Temperature and humidity monitoring</h1>
+        <p>Virtual Sensor Data Platform</p>
+    </header>
+
+    <main>
+
+        <!-- Device Information -->
+        <section class="device-section">
+            <h2>Device Information</h2>
+            <div class="card">
+                <p>Device ID: <span id="device-id">1</span></p>
+                <p>Device Name: <span id="device-name">Loading...</span></p>
+                <p>Location: <span id="device-location">Loading...</span></p>
+            </div>
+        </section>
+
+        <!-- Sensor Values -->
+        <section class="sensor-section">
+            <h2>Live Sensor Readings</h2>
+
+            <div class="sensor-cards">
+
+                <div class="card">
+                    <h3>Temperature</h3>
+                    <p id="temperature">-- °C</p>
+                </div>
+
+                <div class="card">
+                    <h3>Humidity</h3>
+                    <p id="humidity">-- %</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="chart-section">
+            <h2>Sensor Data Analysis</h2>
+
+            <div class="chart-container">
+                <h3>Temperature History</h3>
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Humidity History</h3>
+                <canvas id="humidityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-section">
+            <h2>Sensor Statistics</h2>
+            <div id="statistics" class="card">
+                Loading statistics...
+            </div>
+        </section>
+
+        <!-- Alerts -->
+        <section class="alerts-section">
+            <h2>Temperature Alerts</h2>
+            <div id="alerts">
+                Loading alerts...
+            </div>
+        </section>
+
+        <!-- Top K -->
+        <section class="topk-section">
+            <h2>Highest Temperature Readings</h2>
+            <div id="top-k" class="card">
+                Loading top readings...
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created by Venkat</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+
+# IoT Sensor Data Platform
+
+A software-based IoT sensor monitoring platform built using Python, FastAPI, MySQL and JavaScript.
+
+The platform simulates sensor readings, transmits them through REST APIs, stores them in a MySQL database and displays real-time monitoring information through a web dashboard.
+
+## Project Overview
+
+This project demonstrates an end-to-end IoT data pipeline without requiring physical sensor hardware.
+
+A Python-based virtual device generates temperature and humidity readings and sends them to a FastAPI backend. The backend validates, processes and stores the readings in MySQL.
+
+A web dashboard retrieves the stored data and presents sensor information through interactive charts and statistics.
+
+## System Architecture
+
+Virtual Sensor Simulator
+        |
+        | HTTP POST + API Key
+        v
+    FastAPI Backend
+        |
+        | SQLAlchemy ORM
+        v
+     MySQL Database
+        |
+        | HTTP GET APIs
+        v
+   JavaScript Dashboard
+        |
+        v
+    Chart.js Visualization
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend and sensor simulation |
+| FastAPI | REST API development |
+| MySQL | Database |
+| SQLAlchemy | Database ORM |
+| Pydantic | Data validation |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Frontend functionality |
+| Chart.js | Data visualization |
+| Pytest | Automated testing |
+
+## Features
+
+### 1. Virtual Sensor Simulation
+- Generates random temperature readings.
+- Generates random humidity readings.
+- Sends readings every five seconds.
+- Communicates with the backend through HTTP POST requests.
+
+### 2. Device Management
+- Register devices.
+- Retrieve registered devices.
+- Associate readings with device IDs.
+
+### 3. Sensor Data Management
+- Store temperature and humidity readings.
+- Retrieve historical readings.
+- Filter readings by device and timestamp.
+
+### 4. Authentication
+- API key-based authentication.
+- Rejects requests with missing or invalid API keys.
+
+### 5. Alert Management
+- Automatically generates alerts when temperature exceeds 35°C.
+- Retrieves alerts by device.
+
+### 6. Data Analytics
+- Minimum, maximum and average temperature.
+- Minimum, maximum and average humidity.
+- Moving average calculation.
+- Top-K highest temperature readings.
+
+### 7. Web Dashboard
+- Device information.
+- Live sensor values.
+- Temperature and humidity charts.
+- Sensor statistics.
+- Temperature alerts.
+- Top-K readings.
+- Automatic refresh every five seconds.
+
+### 8. Automated Testing
+- Pydantic schema validation.
+- API endpoint testing.
+- API key authentication testing.
+- Alert generation testing.
+
+## Project Structure
+
+iot_sensor_data_project/
+│
+├── app/
+│   ├── __init__.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── security.py
+│   └── main.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── tests/
+│   ├── test_schemas.py
+│   └── test_api.py
+│
+├── simulator.py
+├── create_tables.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+cd iot_sensor_data_project
+
+### 2. Create a virtual environment
+
+python -m venv .venv
+
+Activate on Windows:
+
+.venv\Scripts\activate
+
+### 3. Install dependencies
+
+pip install -r requirements.txt
+
+### 4. Configure MySQL
+
+Create a database:
+
+CREATE DATABASE iot_platform;
+
+Create a MySQL user and grant database permissions.
+
+### 5. Configure environment variables
+
+Create a `.env` file:
+
+DATABASE_URL=mysql+pymysql://YOUR_USER:YOUR_PASSWORD@localhost:3306/iot_platform
+
+DEVICE_API_KEY=YOUR_SECRET_API_KEY
+
+Do not upload `.env` to GitHub.
+
+### 6. Create database tables
+
+python create_tables.py
+
+### 7. Start the backend
+
+uvicorn app.main:app --reload
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+### 8. Start the virtual sensor
+
+Open another terminal:
+
+python simulator.py
+
+### 9. Start the frontend
+
+Open another terminal:
+
+cd frontend
+
+python -m http.server 5500
+
+Dashboard:
+
+http://127.0.0.1:5500
+
+## Automated Testing
+
+Run the complete test suite:
+
+python -m pytest -v
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | / | Welcome |
+| GET | /health | Backend health |
+| POST | /devices | Register device |
+| GET | /devices | List devices |
+| POST | /readings | Submit sensor data |
+| GET | /readings | Retrieve readings |
+| GET | /statistics | Sensor statistics |
+| GET | /alerts | Retrieve alerts |
+| GET | /readings/moving-average | Calculate moving average |
+| GET | /readings/top-k | Highest temperature readings |
+
+## Future Improvements
+
+- MQTT-based sensor communication.
+- Physical ESP32 integration.
+- JWT authentication and role-based access.
+- Docker containerization.
+- Cloud deployment.
+- Advanced anomaly detection.
+- Multiple-device monitoring.
+
+## Disclaimer
+
+This is a software-based IoT simulation project. Sensor readings are generated by a virtual Python device and are not collected from physical hardware.

@@ -1,0 +1,130 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Header */
+header {
+    background-color: #0f172a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+/* Main layout */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #0f172a;
+}
+
+h3 {
+    margin-bottom: 15px;
+}
+
+/* Cards */
+.card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.device-section .card p {
+    margin: 10px 0;
+}
+
+/* Sensor cards */
+.sensor-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sensor-cards .card {
+    text-align: center;
+    padding: 30px;
+}
+
+.sensor-cards p {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* Charts */
+.chart-container {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    height: 350px;
+    position: relative;
+}
+
+/* Statistics */
+#statistics p {
+    margin: 12px 0;
+}
+
+/* Alerts */
+.alert-item {
+    background-color: #fee2e2;
+    border-left: 5px solid #dc2626;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+/* Top K */
+#top-k p {
+    margin: 12px 0;
+}
+
+/* Footer */
+footer {
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+
+    main {
+        width: 94%;
+    }
+
+    .sensor-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
